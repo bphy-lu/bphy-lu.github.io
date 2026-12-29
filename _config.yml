@@ -1,0 +1,8 @@
+title: BPHY lecture notes and more
+markdown: kramdown
+collections:
+  lectures:
+    output: true
+defaults:
+  - scope: {path: "", type: lectures}
+    values: {layout: lecture}

@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<style>.sub{margin-left:1.5rem}</style>
+
+{% assign all = site.static_files | sort: "path" %}
+{% for s in site.data.courses %}
+<section>
+  <h2>{{ s.semester }}</h2>
+  <div>
+  {% for c in s.courses %}
+    {% assign slug = c | slugify: "latin" %}
+    {% assign prefix = "/files/" | append: slug | append: "/" %}
+    {% assign count = 0 %}
+    {% for f in all %}{% if f.path contains prefix %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
+    <details>
+      <summary>{{ c }} <span class="meta">({{ count }})</span></summary>
+      {% if count == 0 %}<p class="meta">No files yet.</p>{% endif %}
+      <ul>
+      {% for f in all %}{% if f.path contains prefix %}{% assign parts = f.path | split: "/" %}{% if parts.size == 4 %}
+        {% assign title = f.basename | replace: "-", " " | replace: "_", " " %}
+        <li><a href="{{ f.path | relative_url }}">{{ title }}</a></li>
+      {% endif %}{% endif %}{% endfor %}
+      </ul>
+      {% assign current = "" %}
+      {% for f in all %}{% if f.path contains prefix %}{% assign parts = f.path | split: "/" %}{% if parts.size > 4 %}
+        {% assign folder = parts[3] | replace: "-", " " | capitalize %}
+        {% if folder != current %}
+          {% if current != "" %}</ul></details>{% endif %}
+          <details class="sub"><summary>{{ folder }}</summary><ul>
+          {% assign current = folder %}
+        {% endif %}
+        {% assign title = f.basename | replace: "-", " " | replace: "_", " " %}
+        <li><a href="{{ f.path | relative_url }}">{{ title }}</a></li>
+      {% endif %}{% endif %}{% endfor %}
+      {% if current != "" %}</ul></details>{% endif %}
+    </details>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}

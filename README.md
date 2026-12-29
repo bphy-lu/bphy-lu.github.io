@@ -1,2 +1,1 @@
-# bphy-lu.github.io
-
+# Physics Notes

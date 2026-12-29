@@ -1,0 +1,25 @@
+- semester: Semester 1
+  courses:
+    - Algèbre linéaire 1
+    - Analyse 1
+    - Experimental physics 1a + 1b
+    - Experimental physics 1c + 1d
+    - BPHY Lab Classes 1
+    - Mathematical Methods 1
+- semester: Semester 2
+  courses:
+    - Algèbre linéaire 2
+    - Analyse 2
+    - Experimental physics 2a + 2b
+    - Experimental physics 2c + 2d
+    - Mathematical Methods 2
+    - Theoretical physics 1
+- semester: Semester 3
+  courses:
+    - Analyse 3b
+    - BPHY Lab Classes 2
+    - Chemistry 1
+    - Experimental Physics 3
+    - Mathematical Methods 3
+    - Probabilités et statistique appliquée
+    - Theoretical Physics 2
