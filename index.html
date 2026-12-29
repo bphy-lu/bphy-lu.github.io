@@ -11,18 +11,17 @@
     p.p2 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
     li.li1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
     span.s1 {font-kerning: none}
-    span.s2 {text-decoration: underline ; font-kerning: none; color: #0000e9; -webkit-text-stroke: 0px #0000e9}
-    span.s3 {-webkit-text-stroke: 0px #000000}
-    span.s4 {color: #0000e9; -webkit-text-stroke: 0px #000000}
-    span.s5 {text-decoration: underline ; font-kerning: none; -webkit-text-stroke: 0px #0000e9}
+    span.s2 {color: #0000e9; -webkit-text-stroke: 0px #000000}
+    span.s3 {text-decoration: underline ; font-kerning: none; -webkit-text-stroke: 0px #0000e3}
+    span.s4 {-webkit-text-stroke: 0px #000000}
     ul.ul1 {list-style-type: disc}
   </style>
 </head>
 <body>
 <p class="p1"><span class="s1">--- layout: default ---</span></p>
-<p class="p2"><span class="s1">This is a collection of lecture notes, exercise sheets and previous exams of courses from the Bachelor in Physics (BPHY) at Uni.lu. This is an inofficial site with no affilition with the university. The course files are intended for personal use only.</span></p>
+<p class="p2"><span class="s1">This is a collection of lecture notes, exercise sheets and previous exams of courses from the Bachelor in Physics (BPHY) at Uni.lu. This is an inofficial site with no affiliation with the university. The course files are intended for personal use only.</span></p>
 <p class="p1"><span class="s1">{% assign all = site.static_files | sort: "path" %} {% for s in site.data.courses %}</span></p>
-<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s1"><b>{{ s.semester }}</b></span></h2>
+<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s1"><b>{{ s.semester }}</b><b></b></span></h2>
 <p class="p1"><span class="s1">{% for c in s.courses %} {% assign slug = c | slugify: "latin" %} {% assign prefix = "/files/" | append: slug | append: "/" %} {% assign count = 0 %} {% for f in all %}{% if f.path contains prefix %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}</span></p>
 <p class="p1"><span class="s1">{{ c }} ({{ count }})</span></p>
 <p class="p1"><span class="s1">{% if count == 0 %}</span></p>
@@ -30,7 +29,7 @@
 <p class="p1"><span class="s1">{% endif %}</span></p>
 <p class="p1"><span class="s1">{% for f in all %}{% if f.path contains prefix %}{% assign parts = f.path | split: "/" %}{% if parts.size == 4 %} {% assign title = f.basename | replace: "-", " " | replace: "_", " " %} {% assign key = f.path | remove_first: "/files/" %}</span></p>
 <ul class="ul1">
-  <li class="li1"><span class="s2"><a href="file:///Users/jimfeyereisen/Documents/GitHub/bphy-lu.github.io/%7B%7B%20f.path%20%7C%20relative_url%20%7D%7D">{{ title }}</a></span><span class="s1">{% if site.data.info[key] %}<br>
+  <li class="li1"><span class="s2"><a href="file:///Users/jimfeyereisen/Documents/GitHub/bphy-lu.github.io/%7B%7B%20f.path%20%7C%20relative_url%20%7D%7D"><span class="s3">{{ title }}</span></a></span><span class="s1">{% if site.data.info[key] %}<br>
 {{ site.data.info[key] | escape }}{% endif %}</span></li>
 </ul>
 <p class="p1"><span class="s1">{% endif %}{% endif %}{% endfor %}</span></p>
@@ -38,10 +37,10 @@
 <p class="p1"><span class="s1">{% endif %}</span></p>
 <p class="p1"><span class="s1">{{ folder }}</span></p>
 <ul class="ul1">
-  <li class="li1"><span class="s3"></span><span class="s1">{% assign current = folder %} {% endif %} {% assign title = f.basename | replace: "-", " " | replace: "_", " " %} {% assign key = f.path | remove_first: "/files/" %}</span></li>
-  <li class="li1"><span class="s4"><a href="file:///Users/jimfeyereisen/Documents/GitHub/bphy-lu.github.io/%7B%7B%20f.path%20%7C%20relative_url%20%7D%7D"><span class="s5">{{ title }}</span></a></span><span class="s1">{% if site.data.info[key] %}<br>
+  <li class="li1"><span class="s4"></span><span class="s1">{% assign current = folder %} {% endif %} {% assign title = f.basename | replace: "-", " " | replace: "_", " " %} {% assign key = f.path | remove_first: "/files/" %}</span></li>
+  <li class="li1"><span class="s2"><a href="file:///Users/jimfeyereisen/Documents/GitHub/bphy-lu.github.io/%7B%7B%20f.path%20%7C%20relative_url%20%7D%7D"><span class="s3">{{ title }}</span></a></span><span class="s1">{% if site.data.info[key] %}<br>
 {{ site.data.info[key] | escape }}{% endif %}</span></li>
-  <li class="li1"><span class="s3"></span><span class="s1">{% endif %}{% endif %}{% endfor %} {% if current != "" %}</span></li>
+  <li class="li1"><span class="s4"></span><span class="s1">{% endif %}{% endif %}{% endfor %} {% if current != "" %}</span></li>
 </ul>
 <p class="p1"><span class="s1">{% endif %} {% endfor %}</span></p>
 <p class="p1"><span class="s1">{% endfor %}</span></p>
