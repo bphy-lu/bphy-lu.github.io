@@ -1,43 +1,49 @@
----
-layout: default
----
-<style>.sub{margin-left:1.5rem}</style>
-
-<p>This is a collection of lecture notes, exercise sheets and previous exams topics of courses from the Bachelor in Physics (BPHY) at Uni.lu. This is an inofficial site with no affilition with the university. The course files are intended for personal use only.</p>
-
-{% assign all = site.static_files | sort: "path" %}
-{% for s in site.data.courses %}
-<section>
-  <h2>{{ s.semester }}</h2>
-  <div>
-  {% for c in s.courses %}
-    {% assign slug = c | slugify: "latin" %}
-    {% assign prefix = "/files/" | append: slug | append: "/" %}
-    {% assign count = 0 %}
-    {% for f in all %}{% if f.path contains prefix %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
-    <details>
-      <summary>{{ c }} <span class="meta">({{ count }})</span></summary>
-      {% if count == 0 %}<p class="meta">No files yet.</p>{% endif %}
-      <ul>
-      {% for f in all %}{% if f.path contains prefix %}{% assign parts = f.path | split: "/" %}{% if parts.size == 4 %}
-        {% assign title = f.basename | replace: "-", " " | replace: "_", " " %}
-        {% assign key = f.path | remove_first: "/files/" %}<li><a href="{{ f.path | relative_url }}">{{ title }}</a>{% if site.data.info[key] %}<br><span class="meta">{{ site.data.info[key] | escape }}</span>{% endif %}</li>
-      {% endif %}{% endif %}{% endfor %}
-      </ul>
-      {% assign current = "" %}
-      {% for f in all %}{% if f.path contains prefix %}{% assign parts = f.path | split: "/" %}{% if parts.size > 4 %}
-        {% assign folder = parts[3] | replace: "-", " " | capitalize %}
-        {% if folder != current %}
-          {% if current != "" %}</ul></details>{% endif %}
-          <details class="sub"><summary>{{ folder }}</summary><ul>
-          {% assign current = folder %}
-        {% endif %}
-        {% assign title = f.basename | replace: "-", " " | replace: "_", " " %}
-        {% assign key = f.path | remove_first: "/files/" %}<li><a href="{{ f.path | relative_url }}">{{ title }}</a>{% if site.data.info[key] %}<br><span class="meta">{{ site.data.info[key] | escape }}</span>{% endif %}</li>
-      {% endif %}{% endif %}{% endfor %}
-      {% if current != "" %}</ul></details>{% endif %}
-    </details>
-  {% endfor %}
-  </div>
-</section>
-{% endfor %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    li.li1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+    span.s2 {text-decoration: underline ; font-kerning: none; color: #0000e9; -webkit-text-stroke: 0px #0000e9}
+    span.s3 {-webkit-text-stroke: 0px #000000}
+    span.s4 {color: #0000e9; -webkit-text-stroke: 0px #000000}
+    span.s5 {text-decoration: underline ; font-kerning: none; -webkit-text-stroke: 0px #0000e9}
+    ul.ul1 {list-style-type: disc}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">--- layout: default ---</span></p>
+<p class="p2"><span class="s1">This is a collection of lecture notes, exercise sheets and previous exams of courses from the Bachelor in Physics (BPHY) at Uni.lu. This is an inofficial site with no affilition with the university. The course files are intended for personal use only.</span></p>
+<p class="p1"><span class="s1">{% assign all = site.static_files | sort: "path" %} {% for s in site.data.courses %}</span></p>
+<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s1"><b>{{ s.semester }}</b></span></h2>
+<p class="p1"><span class="s1">{% for c in s.courses %} {% assign slug = c | slugify: "latin" %} {% assign prefix = "/files/" | append: slug | append: "/" %} {% assign count = 0 %} {% for f in all %}{% if f.path contains prefix %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}</span></p>
+<p class="p1"><span class="s1">{{ c }} ({{ count }})</span></p>
+<p class="p1"><span class="s1">{% if count == 0 %}</span></p>
+<p class="p2"><span class="s1">No files yet.</span></p>
+<p class="p1"><span class="s1">{% endif %}</span></p>
+<p class="p1"><span class="s1">{% for f in all %}{% if f.path contains prefix %}{% assign parts = f.path | split: "/" %}{% if parts.size == 4 %} {% assign title = f.basename | replace: "-", " " | replace: "_", " " %} {% assign key = f.path | remove_first: "/files/" %}</span></p>
+<ul class="ul1">
+  <li class="li1"><span class="s2"><a href="file:///Users/jimfeyereisen/Documents/GitHub/bphy-lu.github.io/%7B%7B%20f.path%20%7C%20relative_url%20%7D%7D">{{ title }}</a></span><span class="s1">{% if site.data.info[key] %}<br>
+{{ site.data.info[key] | escape }}{% endif %}</span></li>
+</ul>
+<p class="p1"><span class="s1">{% endif %}{% endif %}{% endfor %}</span></p>
+<p class="p1"><span class="s1">{% assign current = "" %} {% for f in all %}{% if f.path contains prefix %}{% assign parts = f.path | split: "/" %}{% if parts.size &gt; 4 %} {% assign folder = parts[3] | replace: "-", " " | capitalize %} {% if folder != current %} {% if current != "" %}</span></p>
+<p class="p1"><span class="s1">{% endif %}</span></p>
+<p class="p1"><span class="s1">{{ folder }}</span></p>
+<ul class="ul1">
+  <li class="li1"><span class="s3"></span><span class="s1">{% assign current = folder %} {% endif %} {% assign title = f.basename | replace: "-", " " | replace: "_", " " %} {% assign key = f.path | remove_first: "/files/" %}</span></li>
+  <li class="li1"><span class="s4"><a href="file:///Users/jimfeyereisen/Documents/GitHub/bphy-lu.github.io/%7B%7B%20f.path%20%7C%20relative_url%20%7D%7D"><span class="s5">{{ title }}</span></a></span><span class="s1">{% if site.data.info[key] %}<br>
+{{ site.data.info[key] | escape }}{% endif %}</span></li>
+  <li class="li1"><span class="s3"></span><span class="s1">{% endif %}{% endif %}{% endfor %} {% if current != "" %}</span></li>
+</ul>
+<p class="p1"><span class="s1">{% endif %} {% endfor %}</span></p>
+<p class="p1"><span class="s1">{% endfor %}</span></p>
+</body>
+</html>
