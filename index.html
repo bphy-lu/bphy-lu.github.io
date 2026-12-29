@@ -19,7 +19,7 @@ layout: default
       <ul>
       {% for f in all %}{% if f.path contains prefix %}{% assign parts = f.path | split: "/" %}{% if parts.size == 4 %}
         {% assign title = f.basename | replace: "-", " " | replace: "_", " " %}
-        <li><a href="{{ f.path | relative_url }}">{{ title }}</a></li>
+        {% assign key = f.path | remove_first: "/files/" %}<li><a href="{{ f.path | relative_url }}">{{ title }}</a>{% if site.data.info[key] %}<br><span class="meta">{{ site.data.info[key] | escape }}</span>{% endif %}</li>
       {% endif %}{% endif %}{% endfor %}
       </ul>
       {% assign current = "" %}
@@ -31,7 +31,7 @@ layout: default
           {% assign current = folder %}
         {% endif %}
         {% assign title = f.basename | replace: "-", " " | replace: "_", " " %}
-        <li><a href="{{ f.path | relative_url }}">{{ title }}</a></li>
+        {% assign key = f.path | remove_first: "/files/" %}<li><a href="{{ f.path | relative_url }}">{{ title }}</a>{% if site.data.info[key] %}<br><span class="meta">{{ site.data.info[key] | escape }}</span>{% endif %}</li>
       {% endif %}{% endif %}{% endfor %}
       {% if current != "" %}</ul></details>{% endif %}
     </details>

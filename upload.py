@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Add files to the Physics Notes site. Keep this script in the repository folder."""
-import re, shutil, unicodedata
+import json, re, shutil, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -48,6 +48,18 @@ def add_files(root, files, course, subfolder=""):
     return created, skipped
 
 
+def save_info(root, paths, text):
+    """Add the info text for each path to _data/info.yml."""
+    info = root / "_data" / "info.yml"
+    old = info.read_text(encoding="utf-8") if info.exists() else ""
+    if old and not old.endswith("\n"):
+        old += "\n"
+    for path in paths:
+        key = path.relative_to(root / "files").as_posix()
+        old += f"{json.dumps(key)}: {json.dumps(text, ensure_ascii=False)}\n"
+    info.write_text(old, encoding="utf-8")
+
+
 def main():
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
@@ -70,6 +82,8 @@ def main():
         sub.set("")
         sub_box.config(values=read_folders(ROOT, chosen.get()))
 
+    info = tk.StringVar()
+
     def select():
         picked = filedialog.askopenfilenames(filetypes=[("PDF", "*.pdf"), ("All files", "*")])
         if picked:
@@ -81,6 +95,9 @@ def main():
             messagebox.showinfo("Upload", "Select files first.")
             return
         created, skipped = add_files(ROOT, files, chosen.get(), sub.get())
+        if info.get().strip():
+            save_info(ROOT, created, info.get().strip())
+            info.set("")
         message = [f"Added {len(created)} file(s) to {chosen.get()}."] + skipped
         messagebox.showinfo("Upload", "\n".join(message))
         files.clear()
@@ -99,6 +116,8 @@ def main():
     sub_box.pack(anchor="w")
     chosen.trace_add("write", show_folders)
     show_folders()
+    ttk.Label(frame, text="Info (optional, e.g. author)").pack(anchor="w", pady=(8, 0))
+    ttk.Entry(frame, textvariable=info, width=44).pack(anchor="w")
     ttk.Button(frame, text="Upload", command=upload).pack(anchor="w", pady=(8, 0))
     window.mainloop()
 
